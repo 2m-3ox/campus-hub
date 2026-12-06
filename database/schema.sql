@@ -70,12 +70,12 @@ INSERT INTO users (name, email, password, role) VALUES
 ('Demo Student', 'student@campushub.demo', '$2y$10$C1LIUOjtUL2FP9SnbbZpveaEyf9ZXVyiBKsGOP2xnpl38Muz2Clbe', 'student');
 
 INSERT INTO rooms (name, image, location, capacity) VALUES
-('Tower Block - Room 101',          'assets/room_pics/room_1.svg', 'Tower Block',    40),
-('Academic Block - Room R101',      'assets/room_pics/room_2.svg', 'Academic Block', 40),
-('Library - Level UG - Group Pod 1', 'assets/room_pics/room_3.svg', 'Library',         6),
-('Academic Block - Level 1 - R101', 'assets/room_pics/room_4.svg', 'Academic Block', 35),
-('Academic Block - Level 2 - R201', 'assets/room_pics/room_5.svg', 'Academic Block', 35),
-('Tower Block - Level 1 - T101',    'assets/room_pics/room_6.svg', 'Tower Block',    30),
-('Tower Block - Level 2 - T201',    'assets/room_pics/room_7.svg', 'Tower Block',    30),
-('Library - Level UG - Group Pod 2', 'assets/room_pics/room_8.svg', 'Library',         6),
-('Library - Level UG - Meeting Room','assets/room_pics/room_9.svg', 'Library',        12);
+('Tower Block - Room 101',            'assets/room_pics/room_1.svg', 'Tower Block',    30),
+('Academic Block - Room R101',        'assets/room_pics/room_2.svg', 'Academic Block', 30),
+('Library - Level UG - group pod 1',  'assets/room_pics/room_3.svg', 'Library',        30),
+('Academic Block - Level 1 - R101',   'assets/room_pics/room_4.svg', 'Academic Block', 30),
+('Academic Block - Level 2 - R201',   'assets/room_pics/room_5.svg', 'Academic Block', 30),
+('Tower Block - Level 1 - T101',      'assets/room_pics/room_6.svg', 'Tower Block',    30),
+('Tower Block - Level 2 - T201',      'assets/room_pics/room_7.svg', 'Tower Block',    30),
+('Library - Level UG - Group Pod 2',  'assets/room_pics/room_8.svg', 'Library',        30),
+('Library - Level UG - Meeting Room', 'assets/room_pics/room_9.svg', 'Library',        30);
