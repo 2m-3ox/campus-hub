@@ -1,0 +1,6 @@
+# Local database credentials (copy includes/db.local.example.php)
+includes/db.local.php
+# User uploads
+assets/uploads/*
+!assets/uploads/.htaccess
+!assets/uploads/.gitkeep

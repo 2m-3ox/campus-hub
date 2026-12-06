@@ -1,0 +1,4 @@
+.git
+docs
+database
+includes/db.local.php
