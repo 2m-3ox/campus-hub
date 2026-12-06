@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once __DIR__ . '/includes/session.php';
 require_once 'includes/db.php';
 require_once 'includes/auth_check.php';
 $user_id   = (int) $_SESSION['user_id'];
@@ -15,7 +15,7 @@ $recent   = db_all($conn, "SELECT b.*, r.name AS room_name FROM bookings b LEFT 
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Dashboard - Campus Hub</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=9">
 
 
 </head>

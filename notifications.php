@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once __DIR__ . '/includes/session.php';
 require_once 'includes/db.php';
 require_once 'includes/auth_check.php';
 
@@ -36,7 +36,7 @@ $unread = (int) db_value($conn, "SELECT COUNT(*) FROM bookings WHERE user_id = ?
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Notifications - Campus Hub</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=9">
 <style>
 .notif-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:12px; }
 .notif-header h2 { font-size:24px; font-weight:700; color:var(--text, #1e1b4b); }

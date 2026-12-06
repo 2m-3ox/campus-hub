@@ -1,10 +1,15 @@
 <?php
-session_start();
-
+require_once __DIR__ . '/../includes/session.php';
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/csrf.php';
+require_once __DIR__ . '/../includes/security.php';
 
 $error = '';
+$notice = '';
+if (!empty($_SESSION['flash_timeout'])) {
+    unset($_SESSION['flash_timeout']);
+    $notice = 'You were signed out after 30 minutes of inactivity. Please sign in again.';
+}
 
 /* Redirect already logged-in users */
 if (isset($_SESSION['user_id'])) {
@@ -32,6 +37,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Email and password are required.';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = 'Please enter a valid email address.';
+    } elseif (($wait = login_lock_remaining($conn, $email, client_ip())) > 0) {
+        $error = 'Too many failed sign-in attempts. Please try again in ' . (int) ceil($wait / 60) . ' minute' . ($wait > 60 ? 's' : '') . '.';
+        $locked_id = db_value($conn, "SELECT id FROM users WHERE email = ?", 's', $email);
+        log_activity($conn, $locked_id ? (int) $locked_id : null, 'login_locked', $email);
     } else {
         $stmt = mysqli_prepare(
             $conn,
@@ -52,6 +61,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($user && password_verify($password, $user['password'])) {
                 session_regenerate_id(true);
+                clear_failed_logins($conn, $email);
+                log_activity($conn, (int) $user['id'], 'login', $email);
+                $_SESSION['last_activity'] = time();
 
                 $role = strtolower(trim($user['role']));
 
@@ -73,6 +85,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit;
             }
 
+            record_failed_login($conn, $email, client_ip());
+            log_activity($conn, $user ? (int) $user['id'] : null, 'login_failed', $email);
             $error = 'Invalid email or password.';
         } else {
             $error = 'Login is temporarily unavailable. Please try again.';
@@ -92,7 +106,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <title>Login - Campus Hub</title>
 
-<link rel="stylesheet" href="../assets/style.css?v=5">
+<link rel="stylesheet" href="../assets/style.css?v=9">
 
 <link
     href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
@@ -388,6 +402,13 @@ body {
         <p class="subtitle">
             Sign in to your Campus Hub account
         </p>
+
+        <?php if ($notice !== ''): ?>
+            <div class="error-msg" style="background:#eeedfe;border-color:#afa9ec;color:#3c3489;" role="status">
+                <span>&#9201;</span>
+                <span><?= htmlspecialchars($notice) ?></span>
+            </div>
+        <?php endif; ?>
 
         <?php if ($error !== ''): ?>
             <div class="error-msg">

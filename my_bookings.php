@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once __DIR__ . '/includes/session.php';
 require_once 'includes/db.php';
 require_once 'includes/auth_check.php';
 require_once 'includes/csrf.php';
@@ -44,7 +44,7 @@ $bookings = db_all($conn, "SELECT b.*, r.name AS room_name FROM bookings b LEFT 
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>My Bookings - Campus Hub</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=9">
 <style>
 .booking-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;}
 .booking-card{background:#fff;border-radius:14px;box-shadow:0 4px 20px rgba(74,63,181,0.08);overflow:hidden;transition:transform 0.2s;}

@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once __DIR__ . '/includes/session.php';
 require_once 'includes/db.php';
 require_once 'includes/auth_check.php';
 require_once 'includes/csrf.php';
@@ -11,7 +11,7 @@ if(isset($_POST['send_message'])) { csrf_verify(); $success = 'Your message has 
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Contact Us - Campus Hub</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=9">
 <style>
 .contact-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:24px;}
 @media(max-width:900px){.contact-grid{grid-template-columns:1fr;}}

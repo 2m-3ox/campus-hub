@@ -197,3 +197,39 @@ body.dark-mode .topbar-left h2,body.dark-mode .card-title{color:#e0ddf5}
     -webkit-overflow-scrolling: touch;
   }
 }
+
+/* ===== UI refresh (Dec 2026): theme toggle, dark-mode contrast, mobile header ===== */
+:focus-visible{outline:3px solid var(--primary-light);outline-offset:2px}
+.theme-toggle{display:flex;align-items:center;gap:8px;width:100%;margin-bottom:8px;padding:8px 10px;border:1px solid rgba(255,255,255,0.12);border-radius:10px;background:rgba(255,255,255,0.06);color:var(--sidebar-text);font:500 13px 'Poppins',sans-serif;cursor:pointer;transition:background .2s}
+.theme-toggle:hover{background:rgba(255,255,255,0.12);color:#fff}
+.theme-toggle .tt-dark{display:none}
+html.dark-mode .theme-toggle .tt-light,body.dark-mode .theme-toggle .tt-light{display:none}
+html.dark-mode .theme-toggle .tt-dark,body.dark-mode .theme-toggle .tt-dark{display:inline}
+
+/* dark mode: text that stayed dark-on-dark */
+html.dark-mode body,body.dark-mode{background:#16132b;color:#e0ddf5}
+body.dark-mode h1,body.dark-mode h2,body.dark-mode h3,body.dark-mode h4,
+body.dark-mode .stat-info h3,body.dark-mode .topbar-user,body.dark-mode .notif-title,
+body.dark-mode .notif-empty h3,body.dark-mode .notif-header h2{color:#f1efff}
+body.dark-mode .stat-info p,body.dark-mode .topbar-left p,body.dark-mode .notif-desc,
+body.dark-mode .form-intro,body.dark-mode .form-group label{color:#b9b4dc}
+body.dark-mode .notif-card,body.dark-mode .notif-card.unread{background:#252044;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+body.dark-mode .upload-zone,body.dark-mode .upload-area,body.dark-mode .profile-pic-wrap,
+body.dark-mode .settings-tabs{background:#2d2460;border-color:#3d3580}
+body.dark-mode .tab-btn.active{background:#3d3580;color:#fff}
+body.dark-mode .toggle-row{border-bottom-color:#3d3580}
+body.dark-mode .btn-secondary{background:#3d3580;color:#e0ddf5}
+body.dark-mode .alert-info{background:#2d2460;color:#e0ddf5;border-color:#3d3580}
+body.dark-mode .main-content a:not(.btn){color:#b3abff}
+body.dark-mode input::placeholder,body.dark-mode textarea::placeholder{color:#8f89b8}
+
+@media (max-width:768px){
+  /* fixed app bar so the menu button never covers page titles */
+  body:has(.mobile-menu-btn)::before{content:"Campus Hub";position:fixed;top:0;left:0;right:0;height:72px;padding-left:80px;font:700 16px/72px 'Poppins',sans-serif;color:var(--text);background:rgba(245,244,252,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 12px rgba(45,36,96,.08);z-index:1000}
+  body.dark-mode:has(.mobile-menu-btn)::before{background:rgba(22,19,43,.94);color:#f1efff;box-shadow:0 2px 12px rgba(0,0,0,.4)}
+  .mobile-menu-btn{top:13px;left:16px}
+  body:has(.mobile-menu-btn) .main-content{padding-top:88px}
+  .topbar{padding-left:18px;min-height:0;flex-wrap:wrap;gap:10px}
+  .topbar-left h2{font-size:18px}
+  .stat-info h3{font-size:20px}
+}

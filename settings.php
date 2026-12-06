@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once __DIR__ . '/includes/session.php';
 require_once 'includes/db.php';
 require_once 'includes/auth_check.php';
 require_once 'includes/csrf.php';
@@ -41,6 +41,7 @@ if(isset($_POST['change_password'])){
         db_exec($conn, "UPDATE users SET password = ? WHERE id = ?", 'si', password_hash($new, PASSWORD_DEFAULT), $user_id);
         $user['password'] = password_hash($new, PASSWORD_DEFAULT);
         session_regenerate_id(true);
+        log_activity($conn, $user_id, 'password_changed');
         $success = 'Password changed successfully!';
     }
 }
@@ -51,7 +52,7 @@ $initial = strtoupper(substr($user['name'],0,1));
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Settings - Campus Hub</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=9">
 <style>
 .settings-tabs{display:flex;gap:4px;margin-bottom:24px;background:#f5f4fc;padding:4px;border-radius:12px;}
 .tab-btn{flex:1;padding:10px;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;background:transparent;color:#9490b8;transition:all 0.2s;font-family:'Poppins',sans-serif;}
@@ -148,7 +149,7 @@ function switchTab(name,btn){
     document.getElementById('tab-'+name).classList.add('active');
     btn.classList.add('active');
 }
-function toggleDark(on){ document.body.classList.toggle('dark-mode',on); localStorage.setItem('darkMode',on?'1':'0'); }
+function toggleDark(on){ document.body.classList.toggle('dark-mode',on); document.documentElement.classList.toggle('dark-mode',on); localStorage.setItem('darkMode',on?'1':'0'); }
 function previewPic(input){
     if(input.files&&input.files[0]){
         const reader=new FileReader();

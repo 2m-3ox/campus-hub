@@ -30,6 +30,9 @@ if(strpos($user_name, ' ') !== false) {
         <a href="booking.php" class="<?php echo $current_page == 'booking.php' ? 'active' : ''; ?>">
             <span class="nav-icon">&#128197;</span> Book a Room
         </a>
+        <a href="room_calendar.php" class="<?php echo $current_page == 'room_calendar.php' ? 'active' : ''; ?>">
+            <span class="nav-icon">&#128467;</span> Room Calendar
+        </a>
         <a href="my_bookings.php" class="<?php echo $current_page == 'my_bookings.php' ? 'active' : ''; ?>">
             <span class="nav-icon">&#128203;</span> My Bookings
         </a>
@@ -55,11 +58,17 @@ if(strpos($user_name, ' ') !== false) {
         <a href="admin_dashboard.php" class="<?php echo $current_page == 'admin_dashboard.php' ? 'active' : ''; ?>">
             <span class="nav-icon">&#127968;</span> Dashboard
         </a>
+        <a href="room_calendar.php" class="<?php echo $current_page == 'room_calendar.php' ? 'active' : ''; ?>">
+            <span class="nav-icon">&#128467;</span> Room Calendar
+        </a>
         <a href="admin_reports.php" class="<?php echo $current_page == 'admin_reports.php' ? 'active' : ''; ?>">
             <span class="nav-icon">&#128295;</span> Reports
         </a>
         <a href="admin_feedback.php" class="<?php echo $current_page == 'admin_feedback.php' ? 'active' : ''; ?>">
             <span class="nav-icon">&#11088;</span> Feedback
+        </a>
+        <a href="admin_activity.php" class="<?php echo $current_page == 'admin_activity.php' ? 'active' : ''; ?>">
+            <span class="nav-icon">&#128737;</span> Activity Log
         </a>
         <a href="settings.php" class="<?php echo $current_page == 'settings.php' ? 'active' : ''; ?>">
             <span class="nav-icon">&#9881;</span> Settings
@@ -67,6 +76,9 @@ if(strpos($user_name, ' ') !== false) {
         <?php endif; ?>
     </nav>
     <div class="sidebar-footer">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch between light and dark mode">
+            <span class="tt-light">&#127769; Dark mode</span><span class="tt-dark">&#9728;&#65039; Light mode</span>
+        </button>
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
             <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg, #6c3fc5, #8b5cf6); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:600; font-size:14px; border:2px solid rgba(255,255,255,0.2);">
                 <?php echo e($initials); ?>
@@ -103,5 +115,17 @@ if(strpos($user_name, ' ') !== false) {
         if (sidebar.classList.contains('open')) { closeMenu(); } else { openMenu(); }
     });
     overlay.addEventListener('click', closeMenu);
+})();
+(function() {
+    var t = document.getElementById('themeToggle');
+    if (!t) return;
+    t.addEventListener('click', function() {
+        var on = !document.body.classList.contains('dark-mode');
+        document.body.classList.toggle('dark-mode', on);
+        document.documentElement.classList.toggle('dark-mode', on);
+        try { localStorage.setItem('darkMode', on ? '1' : '0'); } catch (e) {}
+        var box = document.getElementById('dark-toggle');
+        if (box) box.checked = on;
+    });
 })();
 </script>

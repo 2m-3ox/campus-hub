@@ -1,6 +1,5 @@
 <?php
-session_start();
-
+require_once __DIR__ . '/includes/session.php';
 require_once 'includes/db.php';
 require_once 'includes/auth_check.php';
 require_once 'includes/csrf.php';
@@ -40,6 +39,9 @@ if (
             );
 
             mysqli_stmt_execute($resolve_stmt);
+            if (mysqli_stmt_affected_rows($resolve_stmt) > 0) {
+                log_activity($conn, (int) $_SESSION['user_id'], 'report_resolved', 'Report #' . $report_id);
+            }
             mysqli_stmt_close($resolve_stmt);
         }
     }
@@ -165,7 +167,7 @@ if ($status_filter === 'all') {
         rel="stylesheet"
     >
 
-    <link rel="stylesheet" href="assets/style.css?v=6">
+    <link rel="stylesheet" href="assets/style.css?v=9">
 
     <style>
         .reports-page {

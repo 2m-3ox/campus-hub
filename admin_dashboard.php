@@ -1,15 +1,18 @@
 <?php
-session_start();
+require_once __DIR__ . '/includes/session.php';
 require_once 'includes/db.php';
 require_once 'includes/auth_check.php';
 require_once 'includes/csrf.php';
+require_once 'includes/security.php';
 if(($_SESSION['role'] ?? '') !== 'admin'){ header('Location: dashboard.php'); exit(); }
 
 // Approve / reject a pending booking (POST + CSRF token only)
 if($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['booking_id'], $_POST['decision'])){
     csrf_verify();
     $decision = $_POST['decision'] === 'approve' ? 'approved' : 'rejected';
-    db_exec($conn, "UPDATE bookings SET status = ?, seen = 0 WHERE id = ? AND status = 'pending'", 'si', $decision, (int)$_POST['booking_id']);
+    if (db_exec($conn, "UPDATE bookings SET status = ?, seen = 0 WHERE id = ? AND status = 'pending'", 'si', $decision, (int)$_POST['booking_id']) > 0) {
+        log_activity($conn, (int) $_SESSION['user_id'], 'booking_' . $decision, 'Booking #' . (int) $_POST['booking_id']);
+    }
     header('Location: admin_dashboard.php'); exit();
 }
 
@@ -26,7 +29,7 @@ $recent   = db_all($conn, "SELECT b.*, u.name AS uname, r.name AS rname FROM boo
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Admin Dashboard - Campus Hub</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1779128384">
+<link rel="stylesheet" href="assets/style.css?v=9">
 
 
 </head>
@@ -60,6 +63,8 @@ $recent   = db_all($conn, "SELECT b.*, u.name AS uname, r.name AS rname FROM boo
     <div class="stat-card"><div class="stat-icon red">&#9873;</div><div class="stat-info"><h3><?php echo $open_rep; ?></h3><p>Open Reports</p></div></div>
     <div class="stat-card"><div class="stat-icon purple">&#128100;</div><div class="stat-info"><h3><?php echo $users_c; ?></h3><p>Students</p></div></div>
   </div>
+  <?php include 'includes/analytics.php'; ?>
+
   <div class="card">
     <div class="card-title">All Bookings</div>
     <div class="table-wrap">

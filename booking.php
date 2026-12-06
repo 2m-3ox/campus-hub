@@ -1,6 +1,5 @@
 <?php
-session_start();
-
+require_once __DIR__ . '/includes/session.php';
 require_once 'includes/db.php';
 require_once 'includes/auth_check.php';
 require_once 'includes/csrf.php';
@@ -9,11 +8,18 @@ $success = '';
 $error = '';
 
 $user_id = (int) ($_SESSION['user_id'] ?? 0);
-$selected_room_id = (int) ($_POST['room_id'] ?? 0);
+// Values come from the submitted form, or from a calendar link (GET) to pre-fill it.
+$src = $_SERVER['REQUEST_METHOD'] === 'POST' ? $_POST : $_GET;
+$selected_room_id = (int) ($src['room_id'] ?? 0);
 
-$date = trim($_POST['date'] ?? date('Y-m-d'));
-$start_time = trim($_POST['start_time'] ?? '');
-$end_time = trim($_POST['end_time'] ?? '');
+$date = trim((string) ($src['date'] ?? date('Y-m-d')));
+$start_time = trim((string) ($src['start_time'] ?? ''));
+$end_time = trim((string) ($src['end_time'] ?? ''));
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) { $date = date('Y-m-d'); }
+    if ($start_time !== '' && !preg_match('/^\d{2}:\d{2}(:\d{2})?$/', $start_time)) { $start_time = ''; }
+    if ($end_time !== '' && !preg_match('/^\d{2}:\d{2}(:\d{2})?$/', $end_time)) { $end_time = ''; }
+}
 $purpose = trim($_POST['purpose'] ?? '');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_booking'])) {
@@ -95,6 +101,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_booking'])) {
                     );
 
                     if (mysqli_stmt_execute($insert_stmt)) {
+                        log_activity($conn, $user_id, 'booking_requested', 'Room #' . $room_id . ', ' . $date . ' ' . $start_time . '-' . $end_time);
                         $success = 'Booking request submitted successfully! Waiting for admin approval.';
 
                         $selected_room_id = 0;
@@ -194,7 +201,7 @@ $user_initial = strtoupper(substr($user_name, 0, 1));
         rel="stylesheet"
     >
 
-    <link rel="stylesheet" href="assets/style.css?v=8">
+    <link rel="stylesheet" href="assets/style.css?v=9">
 
     <style>
         .booking-page {
@@ -595,7 +602,7 @@ $user_initial = strtoupper(substr($user_name, 0, 1));
             }
         }
 
-        @media (max-width: 390px) {
+        @media (max-width: 359px) {
             .room-grid {
                 grid-template-columns: 1fr;
             }

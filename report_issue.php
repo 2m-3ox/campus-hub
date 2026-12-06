@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once __DIR__ . '/includes/session.php';
 require_once 'includes/db.php';
 require_once 'includes/auth_check.php';
 require_once 'includes/csrf.php';
@@ -27,7 +27,7 @@ if(isset($_POST['submit_report'])){
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Report Issue - Campus Hub</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=9">
 <style>
 .upload-preview{width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-top:12px;display:none;border:2px solid #e0ddf5;}
 .upload-zone{border:2px dashed #e0ddf5;border-radius:12px;padding:28px;text-align:center;cursor:pointer;transition:all 0.2s;background:#faf9ff;}

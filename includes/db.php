@@ -104,3 +104,5 @@ function e($value): string
 {
     return htmlspecialchars((string) ($value ?? ''), ENT_QUOTES, 'UTF-8');
 }
+
+require_once __DIR__ . '/security.php';

@@ -1,6 +1,5 @@
 <?php
-session_start();
-
+require_once __DIR__ . '/includes/session.php';
 require_once 'includes/db.php';
 require_once 'includes/auth_check.php';
 
@@ -109,7 +108,7 @@ function displayStars(int $rating): string
         rel="stylesheet"
     >
 
-    <link rel="stylesheet" href="assets/style.css?v=6">
+    <link rel="stylesheet" href="assets/style.css?v=9">
 
     <style>
         .feedback-page {

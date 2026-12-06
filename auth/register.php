@@ -1,6 +1,5 @@
 <?php
-session_start();
-
+require_once __DIR__ . '/../includes/session.php';
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/csrf.php';
 
@@ -61,6 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     );
 
                     if (mysqli_stmt_execute($insert_stmt)) {
+                        log_activity($conn, (int) mysqli_insert_id($conn), 'register', $email);
                         $success = 'Account created successfully! You can now sign in.';
                         $name = '';
                         $email = '';
